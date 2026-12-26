@@ -1,0 +1,156 @@
+=== MIGRATIONS ===
+2026_12_14_140802_create_request_for_quotations_table.php
+2026_12_14_140803_create_rfq_items_table.php
+2026_12_14_140804_create_quotations_table.php
+2026_12_14_140805_create_quotation_items_table.php
+2026_12_14_141309_create_rfq_supplier_table.php
+=== RFQ CONTROLLER ===
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class RequestForQuotationController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
+=== QUOTATION CONTROLLER ===
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class QuotationController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
+=== API ROUTES ===
+<?php
+
+
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ApprovalController;
+use App\Http\Controllers\Api\ApprovalWorkflowController;
+use App\Http\Controllers\Api\SupplierController;
+use App\Http\Controllers\Api\PurchaseRequestController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function () {
+Route::get('/health', fn () => response()->json([
+'status' => 'ok',
+'service' => 'procureflow-api',
+]));
+
+Route::post('/auth/register', [AuthController::class, 'register']);
+Route::post('/auth/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+Route::get('/auth/me', [AuthController::class, 'me']);
+Route::post('/auth/logout', [AuthController::class, 'logout']);
+
+Route::middleware('organization.access')->group(function () {
+Route::apiResource('approval-workflows', ApprovalWorkflowController::class);
+        Route::apiResource('suppliers', SupplierController::class);
+Route::apiResource(
+'purchase-requests',
+PurchaseRequestController::class
+);
+
+Route::post(
+'/purchase-requests/{purchase_request}/submit',
+[PurchaseRequestController::class, 'submit']
+);
+
+Route::post(
+'/purchase-requests/{purchase_request}/approvals/{approval}/approve',
+[ApprovalController::class, 'approve']
+);
+
+Route::post(
+'/purchase-requests/{purchase_request}/approvals/{approval}/reject',
+[ApprovalController::class, 'reject']
+);
+});
+});
+});
+
